@@ -107,7 +107,7 @@ if (metronomo) {
         </div>
         <div class="card__botoes">
             <a target="_blank" href="./VideoaulasMetronomo/" class="botao-conhecer">Videoaulas</a>
-            <a target="_blank" href="https://carlosveigafilho.com.br/ShortsMetronomo/" class="botao-comprar">Shorts</a>
+            <a target="_blank" href="./ShortsMetronomo/" class="botao-comprar">Shorts</a>
         </div>
 `;
 }
