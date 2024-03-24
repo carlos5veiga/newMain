@@ -79,10 +79,30 @@ if (solfParaPraticar) {
             <div class="descricao">
                 <h2 class="descricao__titulo">Solfejos para praticar - A série completa</h2>
                 <h3 class="descricao__categoria">Tutoriais</h3>
-                <p class="descricao__texto">Aprenda os detalhes de cada solfejo nas videoaulas ou apenas cante os solfejos nos shorts. Clique na imagem para baixar o e-book.</p>
+                <p class="descricao__texto">Aprimore o seu solfejo nas videoaulas ou apenas cante os solfejos nos shorts. Clique na imagem para baixar o e-book gratis.</p>
             </div>
             <a target="_blank" href="https://carlosveigafilho.com.br/Solfejos/SolfejosParaPraticar.pdf">
                 <img src="./img/CapaSolfejosParaPraticar.png" alt="Capa do e-book" class="descricao__imagem">
+            </a>
+        </div>
+        <div class="card__botoes">
+            <a target="_blank" href="https://carlosveigafilho.com.br/VideoaulasSolfejosParaPraticar/" class="botao-conhecer">Videoaulas</a>
+            <a target="_blank" href="https://carlosveigafilho.com.br/ShortsSolfejosParaPraticar/" class="botao-comprar">Shorts</a>
+        </div>
+`;
+}
+
+const metronomo = document.getElementById("div-card-metronomo");
+if (metronomo) {
+    metronomo.innerHTML = `
+        <div class="card__descricao">
+            <div class="descricao">
+                <h2 class="descricao__titulo">Estudando com o metrônomo</h2>
+                <h3 class="descricao__categoria">Tutoriais</h3>
+                <p class="descricao__texto">Desenvolva a leitura rítmica com estes exercícios. Clique na imagem para baixar o e-book gratuitamente.</p>
+            </div>
+            <a target="_blank" href="https://carlosveigafilho.com.br/EstMet/EstudandoMetronomo.pdf">
+                <img src="./img/CapaMetronomo.jpg" alt="Capa do e-book" class="descricao__imagem">
             </a>
         </div>
         <div class="card__botoes">
