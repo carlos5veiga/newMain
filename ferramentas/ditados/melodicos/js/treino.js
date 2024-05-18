@@ -49,6 +49,14 @@ document.getElementById("branco").onclick = function () {
     imagem1.src = "./images/Mel" + numero + " Branco.jpg";
 }
 
+const bannerTitulo = document.getElementById("banner-titulo");
+if (bannerTitulo) {
+    bannerTitulo.innerHTML = `
+        <h2 class="banner_titulo">Ditados Melódicos</h2>
+        <p class="banner__texto">Pressione os botões de controle para estudar.</p>
+`;
+}
+
 const divCardScoreplay = document.getElementById("div-card-scoreplay");
 if (divCardScoreplay) {
     divCardScoreplay.innerHTML = `
