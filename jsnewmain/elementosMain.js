@@ -7,20 +7,20 @@ if (cabecalho) {
     </label>
     <ul class="lista-menu">
         <li class="lista-menu__titulo">Categorias</li>
-        <li class="lista-menu__item"><a href="../tutoriais.html" class="lista-menu__link">Tutoriais</a></li>
+        <li class="lista-menu__item"><a href="/tutoriais.html" class="lista-menu__link">Tutoriais</a></li>
         <li class="lista-menu__item"><a target="_blank" href="https://tutoriaisemmusica.com.br" class="lista-menu__link">Cursos</a></li>
-        <li class="lista-menu__item"><a href="../ferramentas.html" class="lista-menu__link">Ferramentas</a></li>
-        <li class="lista-menu__item"><a href="../livros.html" class="lista-menu__link">Livros</a></li>
+        <li class="lista-menu__item"><a href="/ferramentas.html" class="lista-menu__link">Ferramentas</a></li>
+        <li class="lista-menu__item"><a href="/livros.html" class="lista-menu__link">Livros</a></li>
         <li class="lista-menu__item"><a target="_blank" href="https://carlosveigafilho.com.br/repertorio/index.html" class="lista-menu__link">Corais</a></li>
     </ul>
     <a href="/index.html"><img src="https://carlosveigafilho.com.br/img/LogoTuts40.png" class="cabecalho__imagem" alt="Logo dos Tutoriais em Música"></a>
     <h1 class="titulo-principal">Carlos Veiga Filho</h1>
 
     <ul class="opcoes">
-        <li class="opcoes__item"><a href="../tutoriais.html" class="opcoes__link">Tutoriais</a></li>
+        <li class="opcoes__item"><a href="/tutoriais.html" class="opcoes__link">Tutoriais</a></li>
         <li class="opcoes__item"><a target="_blank" href="https://tutoriaisemmusica.com.br" class="opcoes__link">Cursos</a></li>
-        <li class="opcoes__item"><a href="../ferramentas.html" class="opcoes__link">Ferramentas</a></li>
-        <li class="opcoes__item"><a href="../livros.html" class="opcoes__link">Livros</a></li>
+        <li class="opcoes__item"><a href="/ferramentas.html" class="opcoes__link">Ferramentas</a></li>
+        <li class="opcoes__item"><a href="/livros.html" class="opcoes__link">Livros</a></li>
         <li class="opcoes__item"><a target="_blank" href="https://carlosveigafilho.com.br/repertorio/index.html" class="opcoes__link">Corais</a></li>
     </ul>
 `;
@@ -35,16 +35,13 @@ if (cursos) {
             <a class="topicos__link" href="https://tutoriaisemmusica.com.br/scoreplay" target="_blank">Scoreplay</a>
         </li>
         <li class="topicos__item">
-            <a class="topicos__link" href="https://tutoriaisemmusica.com.br/15melodiasparatocar" target="_blank">15 Melodias</a>
+            <a class="topicos__link" href="https://tutoriaisemmusica.com.br/15melodias" target="_blank">15 Melodias</a>
         </li>
         <li class="topicos__item">
-            <a class="topicos__link" href="https://tutoriaisemmusica.com.br/teoriamusical" target="_blank">Teoria</a>
+            <a class="topicos__link" href="https://tutoriaisemmusica.com.br/decifrando" target="_blank">Teoria</a>
         </li>
         <li class="topicos__item">
-            <a class="topicos__link" href="https://tutoriaisemmusica.com.br/intervalosmusicais" target="_blank">Intervalos</a>
-        </li>
-        <li class="topicos__item">
-            <a class="topicos__link" href="https://tutoriaisemmusica.com.br/finaledescomplicado" target="_blank">Finale</a>
+            <a class="topicos__link" href="https://tutoriaisemmusica.com.br/intervalos" target="_blank">Intervalos</a>
         </li>
     </ul>
 `;
@@ -281,12 +278,12 @@ const divCardTeoria = document.getElementById("div-card-teoria");
 if (divCardTeoria) {
     divCardTeoria.innerHTML = `
         <div class="card__imagem-solo">
-            <a target="_blank" href="https://tutoriaisemmusica.com.br/teoriamusical">
+            <a target="_blank" href="https://tutoriaisemmusica.com.br/decifrando">
                 <img src="/img/Teoria Musical.jpg" alt="Imagem do curso teoria musical" class="descricao__imagem" height="160px">
             </a>
         </div>
         <div class="card__botao-solo">
-            <a target="_blank" href="https://tutoriaisemmusica.com.br/teoriamusical" class="botao-conhecer">Conheça</a>
+            <a target="_blank" href="https://tutoriaisemmusica.com.br/decifrando" class="botao-conhecer">Conheça</a>
         </div>
 `;
 }

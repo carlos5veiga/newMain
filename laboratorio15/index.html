@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172f38">
+  <title>Laboratório 1.5 | Afinador vocal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="pitch-core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#afinador">Ir para o afinador</a>
+  <header class="topbar"><a href="../ferramentas.html" class="brand"><span aria-hidden="true">♪</span> Carlos Veiga Filho</a><span class="version">Laboratório 1.5</span></header>
+  <main>
+    <header class="intro"><p class="eyebrow">ESCUTAR · PERCEBER · AJUSTAR</p><h1>Encontre o centro da nota.</h1><p>Cante uma nota e acompanhe sua afinação em tempo real.</p></header>
+    <div class="layout">
+      <section class="tuner panel" id="afinador" aria-labelledby="tuner-title">
+        <div class="panel-heading"><h2 id="tuner-title">Afinador vocal</h2><span class="badge" id="captureBadge">Microfone desligado</span></div>
+        <div class="note-display" id="noteDisplay">
+          <p class="eyebrow">NOTA DETECTADA</p>
+          <div class="note" id="note">—</div>
+          <p class="pitch-detail"><span id="frequency">— Hz</span><span aria-hidden="true"> / </span><span id="cents">— cents</span></p>
+          <p class="verdict" id="verdict">Pronto para ouvir sua voz</p>
+        </div>
+        <div class="tuning-scale" id="tuningScale" role="meter" aria-label="Desvio da nota mais próxima, em cents" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0" aria-valuetext="Sem nota detectada">
+          <div class="scale-track"><span class="center-mark" aria-hidden="true"></span><span id="needle" class="needle" hidden aria-hidden="true"></span></div>
+          <div class="scale-ticks" aria-hidden="true"><span>−50</span><span>−25</span><span>0</span><span>+25</span><span>+50</span></div>
+        </div>
+        <div class="scale-labels"><span>← Subtonada<br><small>Abaixo da nota</small></span><span class="center-label">Afinada<br><small>Até ±10 cents</small></span><span>Sobretonada →<br><small>Acima da nota</small></span></div>
+        <p class="hint">Sustente uma vogal, como “á” ou “u”, sem acompanhamento.</p>
+      </section>
+      <aside class="panel controls" aria-labelledby="input-title">
+        <p class="eyebrow">SUA ENTRADA DE ÁUDIO</p><h2 id="input-title">Microfone e dispositivos</h2>
+        <label for="audioInput">Dispositivo de entrada</label>
+        <select id="audioInput"><option value="">Padrão do sistema</option></select>
+        <button class="text-button" id="refreshInputs" type="button">↻ Atualizar dispositivos</button>
+        <p class="help" id="deviceHelp">Inicie e autorize o microfone para revelar os nomes dos dispositivos. Depois, pare e escolha a entrada desejada.</p>
+        <label for="inputChannel">Canal da entrada</label>
+        <select id="inputChannel"><option value="auto">Automático · maior sinal</option><option value="0">Canal 1 / esquerdo</option><option value="1">Canal 2 / direito</option></select>
+        <div class="range-label"><label for="inputGain">Ganho digital</label><output for="inputGain" id="gainValue">0 dB</output></div>
+        <input id="inputGain" type="range" min="-12" max="30" step="1" value="0">
+        <div class="range-label"><label for="threshold">Limiar de detecção</label><output for="threshold" id="thresholdValue">−60 dBFS</output></div>
+        <input id="threshold" type="range" min="-72" max="-30" step="1" value="-60">
+        <p class="help">Se a voz não aparecer, aumente o ganho ou reduza o limiar. Isso também pode aumentar a captação de ruído.</p>
+        <div class="buttons"><button type="button" id="start" class="primary">Iniciar microfone</button><button type="button" id="stop" disabled>Parar</button></div>
+        <p id="status" class="status" role="status">Microfone desligado. Clique em iniciar para cantar.</p>
+        <div class="level-label"><label for="level">Nível de entrada</label><output id="levelValue">— dBFS</output></div>
+        <meter id="level" min="-90" max="0" low="-60" high="-6" optimum="-18" value="-90">Nível de entrada</meter>
+        <p class="signal" id="signal">Sem sinal</p><p class="device-active" id="activeDevice">Nenhum dispositivo ativo.</p>
+      </aside>
+      <section class="panel history" aria-labelledby="history-title">
+        <div class="panel-heading"><div><p class="eyebrow">O CAMINHO DA SUA VOZ</p><h2 id="history-title">Altura ao longo do tempo</h2></div><span class="chart-period">Últimos 12 segundos</span></div>
+        <div class="chart-wrap"><canvas id="history" role="img" aria-label="Gráfico das notas cantadas nos últimos 12 segundos. A altura vertical indica a nota; a cor indica o desvio de afinação.">A nota atual e o desvio em cents aparecem acima.</canvas></div>
+        <p class="chart-caption"><span><i class="color-dot" aria-hidden="true"></i> Verde: perto do centro da nota. Vermelho: perto do limite entre notas.</span><span>Linhas horizontais = semitons</span></p>
+      </section>
+    </div>
+    <section class="guide" aria-label="Como interpretar o afinador"><p><strong>Uma nota de cada vez.</strong> A referência é sempre a nota temperada mais próxima, com Lá4 = 440 Hz. Ao passar de meio semitom, o nome muda para a nota vizinha.</p><p><strong>Afinação em cents.</strong> 100 cents equivalem a um semitom. O ponteiro à esquerda pede subir um pouco; à direita, descer. O verde usa uma tolerância de ±10 cents.</p><p><strong>Seu som fica aqui.</strong> A análise acontece no navegador. Não gravamos nem enviamos o áudio. O microfone não é reproduzido nos alto-falantes.</p></section>
+  </main>
+  <footer>Laboratório 1.5 · Afinador vocal experimental<span>Voz solo · aproximadamente Dó2 a Fá6</span></footer>
+</body>
+</html>
