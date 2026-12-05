@@ -21,6 +21,12 @@
     .repeat-audio { display: block; padding: 10px 0; cursor: pointer; }
     .repeat-audio input { width: 22px; height: 22px; margin: 0 8px 0 0; vertical-align: middle; }
     audio { display: block; width: 100%; margin-bottom: 12px; }
+    .playlist { padding: 16px; margin-bottom: 24px; background: #fff; border: 1px solid #bdcbd5; border-radius: 6px; }
+    .playlist-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .playlist button { min-height: 44px; padding: 10px 14px; border: 1px solid #064b80; border-radius: 6px; background: #fff; color: #064b80; font: inherit; cursor: pointer; }
+    .playlist button:hover, .playlist button:focus { background: #e3eff8; }
+    .playlist button[aria-pressed="true"] { background: #064b80; color: #fff; }
+    #playlist-status { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -32,7 +38,17 @@
       <p>Se &ldquo;Baixar MP3&rdquo; apenas abrir o áudio, tente manter o link pressionado e procurar a opção de baixar, ou use o compartilhamento do áudio para salvar, quando disponível. Em iPads antigos, essas opções podem não existir.</p>
       <p>Ouvir pelo player não garante que a música fique salva. Depois de baixar, teste o arquivo salvo com o Wi-Fi desligado.</p>
     </div>
-    <ul>
+    <section class="playlist" id="playlist" aria-labelledby="playlist-heading" hidden>
+      <h2 id="playlist-heading">Ouvir todos os MP3</h2>
+      <p>Ouça os 11 áudios na ordem abaixo. Use o player para pausar ou continuar.</p>
+      <div class="playlist-actions">
+        <button type="button" id="play-all">Tocar todos do início</button>
+        <button type="button" id="repeat-list" aria-pressed="false">Repetir lista: desativado</button>
+      </div>
+      <audio id="playlist-audio" controls preload="none" aria-label="Ouvir a lista completa de Natal"></audio>
+      <p id="playlist-status" role="status" aria-live="polite">Pronto para tocar os 11 áudios.</p>
+    </section>
+    <ul id="song-list">
       <li>
         <h2>A Ele a Glória</h2>
         <p class="audio-label">Áudio — TEN</p>
@@ -166,5 +182,81 @@
       </li>
     </ul>
   </main>
+  <script>
+    (function () {
+      var tracks = document.querySelectorAll('#song-list audio');
+      var player = document.getElementById('playlist-audio');
+      var status = document.getElementById('playlist-status');
+      var repeatButton = document.getElementById('repeat-list');
+      var current = -1;
+      var repeat = false;
+
+      function pauseTracks() {
+        for (var i = 0; i < tracks.length; i++) {
+          tracks[i].pause();
+        }
+      }
+
+      function showTrack() {
+        status.textContent = 'Áudio ' + (current + 1) + ' de ' + tracks.length + ': ' +
+          tracks[current].getAttribute('aria-label').replace(/^Ouvir /, '');
+      }
+
+      function playTrack(index) {
+        pauseTracks();
+        current = index;
+        player.src = tracks[current].querySelector('source').getAttribute('src');
+        showTrack();
+        var attempt = player.play();
+        if (attempt && typeof attempt.catch === 'function') {
+          attempt.catch(function () {
+            if (player.paused) {
+              status.textContent = 'Não foi possível iniciar o áudio. Toque em reproduzir no player para tentar novamente.';
+            }
+          });
+        }
+      }
+
+      document.getElementById('play-all').addEventListener('click', function () {
+        playTrack(0);
+      });
+
+      repeatButton.addEventListener('click', function () {
+        repeat = !repeat;
+        repeatButton.setAttribute('aria-pressed', String(repeat));
+        repeatButton.textContent = 'Repetir lista: ' + (repeat ? 'ativado' : 'desativado');
+      });
+
+      player.addEventListener('play', function () {
+        pauseTracks();
+        if (current >= 0) showTrack();
+      });
+
+      player.addEventListener('ended', function () {
+        if (current + 1 < tracks.length) {
+          playTrack(current + 1);
+        } else if (repeat) {
+          playTrack(0);
+        } else {
+          status.textContent = 'Lista concluída. Os ' + tracks.length + ' áudios foram reproduzidos.';
+        }
+      });
+
+      player.addEventListener('error', function () {
+        status.textContent = 'Não foi possível carregar o áudio. Confira sua conexão e toque em reproduzir para tentar novamente.';
+      });
+
+      for (var i = 0; i < tracks.length; i++) {
+        tracks[i].addEventListener('play', function () {
+          player.pause();
+          for (var j = 0; j < tracks.length; j++) {
+            if (tracks[j] !== this) tracks[j].pause();
+          }
+        });
+      }
+
+      document.getElementById('playlist').hidden = false;
+    }());
+  </script>
 </body>
 </html>
