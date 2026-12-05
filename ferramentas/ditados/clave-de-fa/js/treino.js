@@ -34,7 +34,7 @@ if (cabecalho) {
         <li class="lista-menu__item"><a href="../../../livros.html" class="lista-menu__link">Livros</a></li>
         <li class="lista-menu__item"><a target="_blank" href="https://carlosveigafilho.com.br/repertorio/index.html" class="lista-menu__link">Corais</a></li>
     </ul>
-    <a href=../../../index.html"><img src="https://carlosveigafilho.com.br/img/LogoTuts40.png" class="cabecalho__imagem" alt="Logo dos Tutoriais em Música"></a>
+    <a href="../../../index.html"><img src="https://carlosveigafilho.com.br/img/LogoTuts40.png" class="cabecalho__imagem" alt="Logo dos Tutoriais em Música"></a>
     <h1 class="titulo-principal">Carlos Veiga Filho</h1>
 
     <ul class="opcoes">
@@ -197,8 +197,8 @@ if (metronomo) {
             </a>
         </div>
         <div class="card__botoes">
-            <a target="_blank" href="./VideoaulasMetronomo/" class="botao-conhecer">Videoaulas</a>
-            <a target="_blank" href="./ShortsMetronomo/" class="botao-comprar">Shorts</a>
+            <a target="_blank" href="../../../VideoaulasMetronomo/" class="botao-conhecer">Videoaulas</a>
+            <a target="_blank" href="../../../ShortsMetronomo/" class="botao-comprar">Shorts</a>
         </div>
 `;
 }
