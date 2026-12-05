@@ -1,0 +1,10 @@
+# Midia pesada (> 1 MB): fica so na pasta local e no servidor (publicacao por FTP).
+# Os sons curtos das ferramentas (ferramentas/**/notas, sounds) continuam no git.
+divulgacao/**/*.mp3
+divulgacao/**/*.mp4
+divulgacao/**/*.pdf
+*.mp4
+*.mov
+*.wav
+*.zip
+TiaIra/2403/*.jpg
