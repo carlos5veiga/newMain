@@ -7,4 +7,6 @@ divulgacao/**/*.pdf
 *.mov
 *.wav
 *.zip
-TiaIra/2403/*.jpg
+
+# Documentos pessoais: nunca versionar.
+TiaIra/
