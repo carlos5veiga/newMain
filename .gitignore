@@ -3,6 +3,10 @@
 divulgacao/**/*.mp3
 divulgacao/**/*.mp4
 divulgacao/**/*.pdf
+pdfnatal/*.mp3
+pdfnatal/*.pdf
+Quiz/Acordes/Exemplos/shineon.mp3
+Quiz/Acordes/Exemplos/mother.mp3
 *.mp4
 *.mov
 *.wav
