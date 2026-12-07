@@ -1,12 +1,10 @@
-# Midia pesada (> 1 MB): fica so na pasta local e no servidor (publicacao por FTP).
-# Os sons curtos das ferramentas (ferramentas/**/notas, sounds) continuam no git.
-divulgacao/**/*.mp3
+# MP3 em qualquer pasta: arquivos locais publicados no servidor por FTP.
+*.[mM][pP]3
+
+# Outros arquivos de mídia e materiais publicados por FTP.
 divulgacao/**/*.mp4
 divulgacao/**/*.pdf
-pdfnatal/*.mp3
 pdfnatal/*.pdf
-Quiz/Acordes/Exemplos/shineon.mp3
-Quiz/Acordes/Exemplos/mother.mp3
 *.mp4
 *.mov
 *.wav
