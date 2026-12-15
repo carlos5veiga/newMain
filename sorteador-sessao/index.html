@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteador de sessões</title>
+<meta name="claude:search" content="Sorteador de sessões criativas para músicos: um botão sorteia música, formação, restrição, alcance do trabalho, formato de vídeo, duração e a primeira ação para começar a tocar. Parece uma ficha de gravação de estúdio com um gravador de rolo, cronômetro, ritual de aquecimento e histórico de sessões, que fica guardado para abrir a mesma sessão em outro computador. Lembra um jogo de dados musical ou um gerador de desafios criativos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ececec);--mute:light-dark(#5c5c5c,#a8a8a8);--card:light-dark(#ffffff,#1b1b1b);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f2f2f2,#202020);--red:#d7261e;--deck:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:var(--deck);color:#f2f2f2;padding-bottom:clamp(20px,3vw,36px)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.top p{color:#c9c9c9;max-width:34em;margin:14px 0 0;font-size:17px}
+svg.deck{width:100%;height:auto;max-height:240px}
+.reel{transform-box:fill-box;transform-origin:center}
+.run .reel{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#rec{fill:#4a1512}.run #rec{fill:var(--red)}
+@media(prefers-reduced-motion:reduce){.run .reel{animation:none}}
+main .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:860px){.top,main .grid{grid-template-columns:minmax(0,1fr)}svg.deck{max-height:170px}}
+.sheet{background:var(--card);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.sheet-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--ink)}
+.sheet-head span{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row label{font-weight:600;font-size:14px;color:var(--mute)}
+.val{font:500 clamp(17px,1.9vw,20px)/1.35 "IBM Plex Mono",ui-monospace,monospace}
+.info{margin:6px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
+.row.act{background:var(--soft)}
+.row.act .val{font-size:clamp(18px,2.1vw,22px)}
+.tools{display:flex;gap:6px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row label{grid-column:1/-1}}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.sm{min-height:40px;padding:0 10px;font-size:14px;border-width:1px;border-color:var(--line)}
+button.sm[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.big{background:var(--red);border-color:var(--red);color:#fff;font-size:18px;min-height:56px;padding:0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.note{color:var(--mute);font-size:14px}
+aside{display:grid;gap:clamp(18px,3vw,28px)}
+.box{border-top:2px solid var(--ink);padding-top:14px}
+.clock{font:500 clamp(52px,8vw,84px)/1 "IBM Plex Mono",ui-monospace,monospace;margin:10px 0 12px;font-variant-numeric:tabular-nums}
+.clock.done{color:var(--red)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+ol.ritual{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}
+ol.ritual label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+ol.ritual input{width:22px;height:22px;accent-color:var(--red);flex:none}
+ol.ritual input:checked+span{color:var(--mute);text-decoration:line-through}
+.lists{background:var(--soft)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+.lgrid label{display:block;font-weight:600;margin-bottom:6px}
+.lgrid label small{font-weight:400;color:var(--mute)}
+textarea{width:100%;min-height:200px;font:15px/1.5 Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);resize:vertical}
+.hist{list-style:none;padding:0;margin:14px 0 0}
+.hist li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist time{color:var(--mute);font-variant-numeric:tabular-nums}
+.count{font:800 clamp(40px,5vw,52px)/1 Archivo,sans-serif;color:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in top">
+    <div>
+      <h1>Sessão do dia</h1>
+      <p>Sorteie, aqueça e faça a primeira ação. A ideia vem depois que as mãos estão no piano.</p>
+    </div>
+    <svg class="deck" id="deck" viewBox="0 0 420 220" role="img" aria-label="Gravador de rolo com duas bobinas e luz de gravação">
+      <rect x="10" y="16" width="400" height="196" rx="14" fill="#2b2b2b"/>
+      <rect x="10" y="16" width="400" height="16" rx="8" fill="#3a3a3a"/>
+      <rect x="24" y="168" width="372" height="32" rx="6" fill="#1d1d1d"/>
+      <g fill="#555"><rect x="40" y="176" width="34" height="16" rx="3"/><rect x="82" y="176" width="34" height="16" rx="3"/><rect x="124" y="176" width="34" height="16" rx="3"/></g>
+      <circle id="rec" cx="370" cy="184" r="8"/>
+      <text x="340" y="189" font-family="Inter,sans-serif" font-size="13" fill="#bbb" text-anchor="end">gravar</text>
+      <path d="M118 140 L180 150 L240 150 L302 140" stroke="#8a6a3a" stroke-width="4" fill="none"/>
+      <rect x="186" y="138" width="48" height="22" rx="4" fill="#4a4a4a"/>
+      <g class="reel"><circle cx="118" cy="92" r="66" fill="#8a6a3a"/><circle cx="118" cy="92" r="64" fill="#c9c9c9"/><circle cx="118" cy="92" r="40" fill="#7a5a2e"/><g fill="#2b2b2b"><circle cx="118" cy="62" r="12"/><circle cx="144" cy="107" r="12"/><circle cx="92" cy="107" r="12"/></g><circle cx="118" cy="92" r="7" fill="#eee"/></g>
+      <g class="reel"><circle cx="302" cy="92" r="66" fill="#8a6a3a"/><circle cx="302" cy="92" r="64" fill="#c9c9c9"/><circle cx="302" cy="92" r="26" fill="#7a5a2e"/><g fill="#2b2b2b"><circle cx="302" cy="62" r="12"/><circle cx="328" cy="107" r="12"/><circle cx="276" cy="107" r="12"/></g><circle cx="302" cy="92" r="7" fill="#eee"/></g>
+    </svg>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in grid">
+    <section aria-labelledby="t-ficha">
+      <div class="sheet">
+        <div class="sheet-head"><h2 id="t-ficha">Ficha da sessão</h2><span id="drawn-at"></span></div>
+        <div id="rows"></div>
+      </div>
+      <div class="actions">
+        <button class="big" id="roll" type="button">Sortear sessão</button>
+        <button id="copy" type="button">Copiar ficha</button>
+        <span class="note" id="msg" role="status"></span>
+      </div>
+      <p class="note">Use “Fixar” para manter um item e sortear só o resto. Uma dica: sorteie na véspera. A ficha fica guardada até amanhã.</p>
+      <p class="note" id="sync" role="status"></p>
+    </section>
+
+    <aside>
+      <section class="box" aria-labelledby="t-tempo">
+        <h2 id="t-tempo">Cronômetro</h2>
+        <div class="clock" id="clock">45:00</div>
+        <div class="bar"><i id="prog"></i></div>
+        <div class="actions" style="margin-top:0">
+          <button class="big" id="go" type="button">Começar</button>
+          <button id="five" type="button">Só 5 minutos</button>
+          <button id="reset" type="button">Zerar</button>
+        </div>
+      </section>
+      <section class="box" aria-labelledby="t-ritual">
+        <h2 id="t-ritual">Ritual de entrada</h2>
+        <ol class="ritual" id="ritual"></ol>
+      </section>
+      <section class="box" aria-labelledby="t-feitas">
+        <h2 id="t-feitas">Sessões feitas</h2>
+        <p style="display:flex;gap:14px;align-items:baseline;margin:10px 0 0"><span class="count" id="count">0</span><span class="note">neste navegador</span></p>
+        <div class="actions"><button id="done" type="button">Concluí esta sessão</button></div>
+        <ul class="hist" id="hist"></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<section class="band lists" aria-labelledby="t-listas">
+  <div class="in">
+    <h2 id="t-listas">Suas listas</h2>
+    <p class="note" style="margin:8px 0 0">Um item por linha. As listas começam com exemplos; troque pelo seu repertório. Tudo fica salvo neste navegador.</p>
+    <div class="lgrid" id="lists"></div>
+    <div class="actions"><button id="restore" type="button">Restaurar exemplos</button></div>
+  </div>
+</section>
+
+<script>
+{
+const DEF = {
+  musica: ['Asa Branca','Carinhoso','Tocando em Frente','Coração de Estudante','Wish You Were Here','Garota de Ipanema','Trem das Onze','O Bêbado e a Equilibrista','Aquarela do Brasil','Luar do Sertão','Peixe Vivo','Ciranda Cirandinha','Maria Maria','Canção da América','Felicidade (Lupicínio)','Mas que Nada','Here Comes the Sun','Let It Be','Yesterday','Um coral de Bach à sua escolha','Um tema original (8 compassos)','Uma melodia de um dos seus solfejos'],
+  formacao: ['Piano solo','Voz e piano','Coro SATB a cappella','Coro SATB e piano','Grupo vocal a 5 vozes','Duas vozes iguais e piano','Você em 4 vozes (multipista)','Voz solo com ostinato no piano'],
+  restricao: ['No máximo 4 pistas','Só acordes diatônicos','Leve para o modo menor','Troque o compasso (ex.: 4/4 para 6/8)','Só 3 acordes','Reharmonize o refrão','Um take por pista','Comece pelo baixo','Uma voz em ostinato o tempo todo','Sem piano','Modo dórico ou mixolídio','Metade do andamento original','Tema em contraponto de primeira espécie','Introdução de 4 compassos, nada mais'],
+  alcance: ['Só a primeira frase (uns 8 compassos)','Só a primeira frase (uns 8 compassos)','Só a introdução','Só o refrão','Só a primeira estrofe','Só a primeira frase (uns 8 compassos)','A música inteira, em rascunho'],
+  formato: ['Sessão de 4 Pistas (vídeo longo)','Arranjo em 30 minutos (vídeo longo)','Um tema, três estilos','Short: cante comigo (até 60 s)','Conversa sobre o processo criativo','Só para mim, sem câmera'],
+  tempo: ['30 minutos','45 minutos','60 minutos','90 minutos'],
+  acao: ['Toque a melodia uma vez, devagar, só a mão direita','Cante o tema num “lu” e grave no celular','Escreva a linha do baixo dos 4 primeiros compassos','Encontre 3 acordes diferentes para a primeira nota do tema','Aperte gravar e improvise 2 minutos sobre o tema','Toque o tema em outra tonalidade','Escreva a forma da música (A A B A…) num papel','Toque só a progressão harmônica, em blocos, três vezes','Cante a melodia e toque só a nota do baixo','Escolha o acorde final antes de qualquer outro']
+};
+const CATS = [
+  {k:'musica', n:'Música', h:'repertório'},
+  {k:'formacao', n:'Formação', h:'quem canta ou toca'},
+  {k:'restricao', n:'Restrição', h:'o limite que destrava'},
+  {k:'alcance', n:'Alcance', h:'o tamanho que cabe hoje (repita itens para que saiam mais)'},
+  {k:'formato', n:'Formato', h:'o que vira depois'},
+  {k:'tempo', n:'Tempo', h:'duração da sessão'},
+  {k:'acao', n:'Primeira ação', h:'o primeiro gesto, pequeno e concreto'}
+];
+const INFO = {
+  'Sessão de 4 Pistas (vídeo longo)': 'Grave o processo com no máximo 4 pistas, explicando cada decisão. Cabe em 1 sessão, e a edição fica para outro dia.',
+  'Arranjo em 30 minutos (vídeo longo)': 'Transforme a música para a formação sorteada, pensando em voz alta, com o relógio à vista. 1 sessão.',
+  'Um tema, três estilos': 'A mesma melodia em três roupagens contrastantes. É um projeto de 3 sessões: hoje, faça só um estilo.',
+  'Short: cante comigo (até 60 s)': 'Um trecho curto que o público canta junto com você. Cabe em 1 sessão, com folga.',
+  'Conversa sobre o processo criativo': 'Toque um pouco e converse sobre como a ideia nasceu e onde travou. 1 sessão.',
+  'Só para mim, sem câmera': 'Só para você. Nada vai ser publicado, então pode errar à vontade.'
+};
+const RITUAL = ['Água ou café ao lado','Celular em outro cômodo','Câmera e DAW já gravando','Aquecimento de 3 minutos ao piano','Fazer a primeira ação da ficha'];
+const KEY = 'sorteador-sessao-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.toLocaleDateString('pt-BR'); };
+
+let S = {lists: structuredClone(DEF), draw: {}, locks: {}, ritual: [], log: [], at: ''};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch (e) {}
+const hot = window.claude?.hot?.data; if (hot && hot.draw) S = Object.assign(S, hot);
+window.claude?.hot?.snapshot?.(() => S);
+CATS.forEach(c => { if (!S.lists[c.k]) S.lists[c.k] = DEF[c.k].slice(); });
+const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* memória entre máquinas: banco do artefato no claude.ai; fora dele, só este navegador */
+const hasClaude = !!(window.claude && window.claude.use);
+let db = null, dbOK = false, writing = false, queued = false, pushT = null;
+const note = t => { $('sync').textContent = t; };
+const shared = () => JSON.parse(JSON.stringify({draw: S.draw, locks: S.locks, ritual: S.ritual, at: S.at, lists: S.lists}));
+async function push() {
+  if (!dbOK) return;
+  if (writing) { queued = true; return; }
+  writing = true;
+  try { await db.doc('estado/atual').set(shared()); note('Sessão salva na memória. Abra este link em qualquer máquina.'); }
+  catch (e) { note('Não foi possível salvar na memória agora. Ficou salvo neste navegador.'); }
+  writing = false;
+  if (queued) { queued = false; push(); }
+}
+const save = () => { saveLocal(); if (dbOK) { clearTimeout(pushT); pushT = setTimeout(push, 700); } };
+function apply(d) {
+  S.draw = Object.assign({}, d.draw || {});
+  S.locks = Object.assign({}, d.locks || {});
+  S.ritual = (d.ritual || []).slice();
+  S.at = d.at || '';
+  if (d.lists) S.lists = JSON.parse(JSON.stringify(d.lists));
+  CATS.forEach(c => { if (!S.lists[c.k]) S.lists[c.k] = DEF[c.k].slice(); });
+  saveLocal(); renderRows(); renderRitual();
+  if (!timer && left === total) setTimer(mins());
+  const f = document.activeElement; if (!(f && f.dataset && f.dataset.list)) renderLists();
+}
+async function connect() {
+  const fallback = msg => { note(msg); if (!S.draw.musica) roll(); };
+  const wait = setTimeout(() => { if (!dbOK) fallback('A memória não respondeu ainda. Por enquanto, salvo neste navegador.'); }, 10000);
+  try { db = await window.claude.use('db'); } catch (e) { db = null; }
+  if (!db) { clearTimeout(wait); fallback('Memória entre máquinas indisponível aqui. Salvo só neste navegador.'); return; }
+  db.doc('estado/atual').onSnapshot(snap => {
+    if (snap.metadata.hasPendingWrites) return;
+    if (snap.exists) apply(snap.data());
+    if (snap.metadata.fromCache) return;
+    clearTimeout(wait);
+    const first = !dbOK; dbOK = true;
+    note('Memória conectada: a mesma sessão em qualquer máquina.');
+    if (first && (!snap.exists || !snap.data().lists)) setTimeout(() => { if (!S.draw.musica) roll(); else push(); }, 0);
+  }, () => { clearTimeout(wait); fallback('Memória indisponível agora. Salvo só neste navegador.'); });
+  let migrated = false;
+  db.collection('sessoes').orderBy('ts', 'desc').limit(200).onSnapshot(q => {
+    if (q.metadata.fromCache) return;
+    if (q.empty && S.log.length && !migrated) {
+      migrated = true;
+      const old = S.log.slice().reverse();
+      (async () => { for (let i = 0; i < old.length; i++) { try { await db.collection('sessoes').add({ts: i + 1, d: old[i].d, t: old[i].t}); } catch (e) {} } })();
+      return;
+    }
+    S.log = q.docs.map(x => { const v = x.data() || {}; return {d: String(v.d || ''), t: String(v.t || '')}; });
+    renderLog(); saveLocal();
+  }, () => {});
+}
+
+const pick = k => {
+  const L = (S.lists[k] || []).filter(Boolean);
+  if (!L.length) return '';
+  const opts = L.length > 1 ? L.filter(x => x !== S.draw[k]) : L;
+  return opts[Math.floor(Math.random() * opts.length)];
+};
+
+function renderRows() {
+  $('rows').innerHTML = CATS.map(c => `<div class="row${c.k === 'acao' ? ' act' : ''}">
+    <label>${c.n}</label>
+    <div><div class="val" id="v-${c.k}">${esc(S.draw[c.k] || '—')}</div>${c.k === 'formato' && INFO[S.draw.formato] ? `<p class="info">${esc(INFO[S.draw.formato])}</p>` : ''}</div>
+    <div class="tools">
+      <button class="sm" type="button" data-lock="${c.k}" aria-pressed="${!!S.locks[c.k]}">${S.locks[c.k] ? 'Fixo' : 'Fixar'}</button>
+      <button class="sm" type="button" data-one="${c.k}" aria-label="Trocar ${c.n}">Trocar</button>
+    </div></div>`).join('');
+  $('drawn-at').textContent = S.at ? 'sorteada em ' + S.at : '';
+}
+
+function roll() {
+  CATS.forEach(c => { if (!S.locks[c.k]) S.draw[c.k] = pick(c.k); });
+  S.at = today(); S.ritual = [];
+  renderRows(); renderRitual(); setTimer(mins()); save();
+}
+
+function renderRitual() {
+  $('ritual').innerHTML = RITUAL.map((r, i) => `<li><label><input type="checkbox" id="rit-${i}" data-r="${i}" ${S.ritual[i] ? 'checked' : ''}><span>${esc(r)}</span></label></li>`).join('');
+}
+
+function renderLog() {
+  $('count').textContent = S.log.length;
+  $('hist').innerHTML = S.log.slice(0, 12).map(l => `<li><time>${esc(l.d)}</time><span>${esc(l.t)}</span></li>`).join('') || '<li class="note" style="display:block">Nenhuma ainda. A primeira é a mais importante.</li>';
+}
+
+function renderLists() {
+  $('lists').innerHTML = CATS.map(c => `<div><label for="l-${c.k}">${c.n} <small>· ${c.h}</small></label><textarea id="l-${c.k}" data-list="${c.k}">${esc((S.lists[c.k] || []).join('\n'))}</textarea></div>`).join('');
+}
+
+/* cronômetro */
+let total = 0, left = 0, timer = null, actx = null;
+const mins = () => parseInt(S.draw.tempo, 10) || 45;
+function showTime() {
+  const m = Math.floor(left / 60), s = left % 60;
+  $('clock').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  $('prog').style.width = total ? ((total - left) / total * 100) + '%' : '0';
+  $('clock').classList.toggle('done', total > 0 && left === 0);
+}
+function setTimer(m) { stop(); total = left = m * 60; showTime(); $('go').textContent = 'Começar'; }
+function stop() { clearInterval(timer); timer = null; $('deck').classList.remove('run'); }
+function beep() {
+  if (!actx) return;
+  [0, 0.35, 0.7].forEach(t => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.0001, actx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.25, actx.currentTime + t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + t + 0.3); o.connect(g).connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + 0.32); });
+}
+function toggle() {
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
+  if (timer) { stop(); $('go').textContent = 'Continuar'; return; }
+  if (left === 0) left = total;
+  $('deck').classList.add('run'); $('go').textContent = 'Pausar';
+  timer = setInterval(() => { left = Math.max(0, left - 1); showTime(); if (!left) { stop(); $('go').textContent = 'Recomeçar'; beep(); } }, 1000);
+}
+
+/* eventos */
+$('roll').addEventListener('click', roll);
+$('rows').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.lock) { const k = b.dataset.lock; S.locks[k] = !S.locks[k]; renderRows(); save(); }
+  if (b.dataset.one) { const k = b.dataset.one; S.draw[k] = pick(k); if (k === 'tempo') setTimer(mins()); renderRows(); save(); }
+});
+$('ritual').addEventListener('change', e => { const i = e.target.dataset.r; if (i != null) { S.ritual[i] = e.target.checked; save(); } });
+$('go').addEventListener('click', toggle);
+$('five').addEventListener('click', () => setTimer(5));
+$('reset').addEventListener('click', () => setTimer(mins()));
+$('done').addEventListener('click', () => {
+  const entry = {d: today(), t: [S.draw.musica, S.draw.formacao, S.draw.formato].filter(Boolean).join(' · ')};
+  S.log.unshift(entry); S.log = S.log.slice(0, 200); renderLog(); saveLocal();
+  if (dbOK) db.collection('sessoes').add({ts: Date.now(), d: entry.d, t: entry.t}).catch(() => note('Não foi possível guardar a sessão na memória agora.'));
+  $('msg').textContent = 'Sessão registrada. Até a próxima!';
+});
+$('copy').addEventListener('click', async () => {
+  const txt = 'Sessão do dia\n' + CATS.map(c => `${c.n}: ${S.draw[c.k] || '—'}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); $('msg').textContent = 'Ficha copiada.'; } catch (e) { $('msg').textContent = 'Não foi possível copiar aqui.'; }
+});
+$('lists').addEventListener('input', e => {
+  const k = e.target.dataset.list; if (!k) return;
+  S.lists[k] = e.target.value.split('\n').map(x => x.trim()).filter(Boolean); save();
+});
+let armed = false;
+$('restore').addEventListener('click', () => {
+  if (!armed) { armed = true; $('restore').textContent = 'Confirmar: apagar minhas listas'; setTimeout(() => { armed = false; $('restore').textContent = 'Restaurar exemplos'; }, 4000); return; }
+  armed = false; S.lists = structuredClone(DEF); renderLists(); save(); $('restore').textContent = 'Restaurar exemplos';
+});
+
+if (S.draw.musica) { if (!S.draw.alcance) { S.draw.alcance = S.lists.alcance[0] || ''; saveLocal(); } renderRows(); renderRitual(); setTimer(mins()); }
+else if (hasClaude) { renderRows(); renderRitual(); setTimer(45); $('drawn-at').textContent = 'carregando sua sessão…'; }
+else roll();
+renderLog(); renderLists();
+if (hasClaude) connect(); else note('Salvo neste navegador.');
+}
+</script>
+</body>
+</html>
