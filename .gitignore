@@ -1,6 +1,9 @@
 # MP3 em qualquer pasta: arquivos locais publicados no servidor por FTP.
 *.[mM][pP]3
 
+# PDFs das Divinas: arquivos locais publicados no servidor por FTP.
+/repertorio/divinas/**/*.[pP][dD][fF]
+
 # Outros arquivos de mídia e materiais publicados por FTP.
 divulgacao/**/*.mp4
 divulgacao/**/*.pdf
