@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240">
+  <rect width="640" height="240" fill="#fffefa"/>
+  <g fill="#eee8de" stroke="#dedfd7">
+    <rect x="26" y="76" width="64" height="88" rx="7" fill="#a14924" stroke="#a14924"/>
+    <rect x="101" y="76" width="64" height="88" rx="7"/>
+    <rect x="176" y="76" width="64" height="88" rx="7"/>
+    <rect x="251" y="76" width="64" height="88" rx="7"/>
+    <rect x="326" y="76" width="64" height="88" rx="7"/>
+    <rect x="401" y="76" width="64" height="88" rx="7"/>
+    <rect x="476" y="76" width="64" height="88" rx="7"/>
+    <rect x="551" y="76" width="64" height="88" rx="7" fill="#a14924" stroke="#a14924"/>
+  </g>
+  <g fill="#192f3b" font-family="Georgia,serif" font-size="26" text-anchor="middle">
+    <text x="58" y="129" fill="#fffefa">I</text>
+    <text x="133" y="129">II</text><text x="208" y="129">III</text>
+    <text x="283" y="129">IV</text><text x="358" y="129">V</text>
+    <text x="433" y="129">VI</text><text x="508" y="129">VII</text>
+    <text x="583" y="129" fill="#fffefa">VIII</text>
+  </g>
+  <text x="320" y="206" fill="#596975" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">OUÇA · CANTE · COMPARE</text>
+</svg>

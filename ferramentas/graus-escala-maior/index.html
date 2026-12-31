@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192f3b">
+  <meta name="description" content="Explore os graus da escala maior em 15 tonalidades. Ouça, cante e relacione cada nota ao seu grau, com uma ferramenta gratuita de Carlos Veiga Filho.">
+  <title>Graus da escala maior | Carlos Veiga Filho</title>
+  <link rel="stylesheet" href="../../styles/principal.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="music.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap navigation">
+      <a class="brand" href="../../" aria-label="Carlos Veiga Filho — início"><img src="../../img/principal/logo.png" width="40" height="40" alt=""><span>Carlos Veiga Filho<small>Tutoriais em Música</small></span></a>
+      <nav class="main-nav" aria-label="Menu principal">
+        <a href="../../tutoriais.html">Tutoriais</a><a href="../../index.html#cursos">Cursos</a><a href="../../ferramentas.html" aria-current="page">Ferramentas</a><a href="../../livros.html">Livros</a><a href="../../repertorio/index.html">Corais</a>
+        <a class="nav-channel" href="https://www.youtube.com/channel/UCgrta3Ub--dhvK8eeLxNt3g" target="_blank" rel="noopener">Meu canal ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="conteudo">
+    <div class="breadcrumb"><a href="../../ferramentas.html">Ferramentas</a><span aria-hidden="true">/</span><span>Percepção musical</span></div>
+    <section class="intro" aria-labelledby="titulo">
+      <div><p class="eyebrow"><span class="tiny-line" aria-hidden="true"></span> Ouvir · Entender · Cantar</p><h1 id="titulo">Graus da <em>escala maior.</em></h1><p class="intro-text">Cada nota tem um lugar. Escolha uma tonalidade, ouça os graus e descubra como eles se relacionam.</p></div>
+      <a class="guide-link" href="#como-estudar"><span aria-hidden="true">↘</span> Como estudar</a>
+    </section>
+
+    <section class="instrument" aria-label="Explorador da escala maior">
+      <div class="instrument-top">
+        <div class="key-control"><label for="tonalidade">Escolha a tonalidade</label><select id="tonalidade"><option value="C">Dó maior</option></select><p id="armadura">Nenhuma alteração</p></div>
+        <div class="scale-formula"><span class="eyebrow">A estrutura da escala maior</span><div aria-label="Tom, tom, semitom, tom, tom, tom, semitom"><span>T</span><span>T</span><span class="half">S</span><span>T</span><span>T</span><span>T</span><span class="half">S</span></div><small>T = tom &nbsp; · &nbsp; S = semitom</small></div>
+      </div>
+      <div class="workspace">
+        <div class="workspace-heading"><div><p class="eyebrow">Explore os sons</p><h2 id="escala-titulo">Dó maior</h2></div><label class="switch-label"><input type="checkbox" id="mostrar-notas" checked><span class="switch" aria-hidden="true"></span> Mostrar notas</label></div>
+        <div class="degree-heading"><span>Oitava de referência</span><span class="keyboard-tip">Teclado: 1 a 8</span></div>
+        <div class="degree-grid" id="graus-base" role="group" aria-label="Graus da primeira oitava"></div>
+        <div class="second-octave" id="segunda-oitava" hidden><div class="degree-heading"><span>Continue na oitava acima</span><span>II ao VIII</span></div><div class="degree-grid upper-grid" id="graus-acima" role="group" aria-label="Graus da segunda oitava"></div></div>
+        <div class="octave-control"><label><input type="checkbox" id="duas-oitavas"> Explorar duas oitavas</label><p>Toque em um grau para ouvir. Cante junto e compare os sons.</p></div>
+        <div class="note-detail" aria-live="polite" aria-atomic="true"><div class="current-note" id="nota-atual">Dó<span>I · Tônica</span></div><p id="nota-descricao">O ponto de repouso da escala.<br>Comece por aqui e volte quando quiser.</p><div class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="transport">
+        <div class="playback-buttons"><button class="button" id="ouvir-escala" type="button"><span aria-hidden="true">▶</span> Ouvir escala</button><button class="secondary-button" id="ouvir-tonica" type="button">Ouvir tônica</button><button class="stop-button" id="parar" type="button" disabled aria-label="Parar reprodução">■ <span>Parar</span></button></div>
+        <div class="playback-settings"><label for="direcao">Direção<select id="direcao"><option value="up">Ascendente ↑</option><option value="down">Descendente ↓</option><option value="both">Ida e volta ↕</option></select></label><label class="tempo-label" for="andamento">Andamento <span><output id="bpm" for="andamento">90</output> bpm</span><input id="andamento" type="range" min="40" max="160" step="5" value="90"></label></div>
+      </div>
+    </section>
+    <p class="audio-status" id="audio-status" role="status">Som ativado ao tocar. Ajuste o volume do seu dispositivo para ouvir com conforto.</p>
+    <noscript><p class="notice">Ative o JavaScript no navegador para usar os botões e ouvir os graus da escala.</p></noscript>
+
+    <section class="study-guide" id="como-estudar" aria-labelledby="estudo-titulo">
+      <div class="guide-intro"><p class="eyebrow">Um pouco de prática, todos os dias</p><h2 id="estudo-titulo">Escute. Cante.<br><em>Encontre seu lugar.</em></h2><p>O grau indica a posição da nota na escala. Ao mudar de tonalidade, as notas mudam; a relação entre os graus permanece.</p></div>
+      <ol class="study-steps"><li><span aria-hidden="true">01</span><div><h3>Encontre a tônica</h3><p>Ouça o primeiro grau. Cante e memorize esse ponto de referência.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Explore os caminhos</h3><p>Compare o I com o III, o IV e o V. Depois ouça a escala inteira e cante junto.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Experimente outra tonalidade</h3><p>Oculte os nomes das notas e procure reconhecer cada grau pelo som.</p></div></li></ol>
+    </section>
+    <details class="theory"><summary>Conheça os nomes dos graus <span aria-hidden="true">＋</span></summary><div class="theory-grid" id="nomes-graus"></div><p>O VIII grau repete a tônica uma oitava acima. Os semitons da escala maior ficam entre III–IV e VII–VIII.</p></details>
+    <aside class="legacy-note"><span class="legacy-icon" aria-hidden="true">♪</span><p><strong>Uma nova forma de continuar estudando.</strong> Versão web do software “Graus da escala maior”, desenvolvido por Carlos Veiga Filho em março de 2010.</p><a href="../../ferramentas.html">Mais ferramentas ↗</a></aside>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-content"><a class="footer-brand" href="../../">Carlos Veiga Filho<small>Tutoriais em Música</small></a><p>Software didático e gratuito · Desde 2010</p><a href="#titulo">Voltar ao início ↑</a></div></footer>
+</body>
+</html>
